@@ -4,87 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilfried Attessi – Data Analyst & Junior Data Engineer</title>
-<meta name="description" content="Portfolio of Wilfried Attessi, Data Analyst and Junior Data Engineer. SQL, Python, Power BI, Tableau. Master of Data Analytics, available May 2027.">
+<meta name="description" content="Wilfried Attessi, Data Analyst and Junior Data Engineer. I find where the money is at risk. SQL, Python, Power BI, Tableau. Available May 2027 across Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14213d; --muted:#5b6472; --line:#e3e7ee; --bg:#f7f8fb; --card:#ffffff;
-    --accent:#0b6e4f; --accent-soft:#e3f2ec; --navy:#14213d;
+    --paper:#F5F3EE; --ink:#111111; --muted:#5C5C5C; --line:#D9D5CC;
+    --orange:#FF4F1F; --white:#FFFFFF;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .display{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-0.035em;line-height:.95}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .o{color:var(--orange)}
 
-  nav{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);z-index:10}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-  nav .brand{font-weight:700;color:var(--ink)}
-  nav .links a{color:var(--muted);margin-left:22px;font-size:.95rem}
-  nav .links a:hover{color:var(--ink);text-decoration:none}
+  nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Inter Tight";font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-0.03em}
+  .logo span{color:var(--orange)}
+  .menu a{text-decoration:none;font-size:15px;font-weight:500;margin-left:28px}
+  .menu a:hover{color:var(--orange)}
+  .hire{background:var(--ink);color:var(--paper)!important;padding:10px 18px}
+  .hire:hover{background:var(--orange)}
 
-  header.hero{background:var(--navy);color:#fff;padding:72px 0 64px}
-  .hero .tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.85rem;margin-bottom:18px}
-  .hero .tag b{color:#7be0b5}
-  .hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:10px}
-  .hero h2{font-size:1.3rem;font-weight:500;color:#c9d3e6;margin-bottom:18px}
-  .hero p{max-width:680px;color:#dfe5f1;font-size:1.05rem}
-  .btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem}
-  .btn.primary{background:#7be0b5;color:var(--navy)}
-  .btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
-  .btn:hover{text-decoration:none;opacity:.9}
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--ink)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--white);font-weight:600;font-size:14px;padding:6px 12px;margin-bottom:28px}
+  .dot{width:8px;height:8px;background:var(--white);border-radius:50%;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero h1{font-size:clamp(56px,10.5vw,148px);font-weight:800}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:44px;align-items:end}
+  .intro{font-size:21px;line-height:1.5;max-width:560px}
+  .intro b{font-weight:600}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border:2px solid var(--ink)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--orange);border-color:var(--orange)}
+  .btn.line:hover{background:var(--ink);color:var(--paper)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+  .stat{padding:20px 22px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--white)}
+  .stat:nth-child(2n){border-right:none}
+  .stat:nth-child(n+3){border-bottom:none}
+  .stat.dark{background:var(--ink);color:var(--paper)}
+  .stat .n{font-family:"Inter Tight";font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1}
+  .stat .l{font-size:14px;color:var(--muted);margin-top:6px}
+  .stat.dark .l{color:#B5B1A8}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 4px 14px rgba(20,33,61,.06)}
-  .stat .n{font-size:1.6rem;font-weight:700;color:var(--accent)}
-  .stat .l{font-size:.88rem;color:var(--muted)}
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ink)}
+  .track{display:inline-block;padding:16px 0;animation:scroll 32s linear infinite}
+  .track span{font-family:"Inter Tight";font-weight:700;font-size:22px;margin:0 22px;letter-spacing:-0.01em}
+  .track i{color:var(--orange);font-style:normal}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  section{padding:64px 0 8px}
-  section h3{font-size:1.6rem;margin-bottom:6px}
-  section .sub{color:var(--muted);margin-bottom:28px}
+  section{padding:96px 0;border-bottom:1px solid var(--ink)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+  .head h2{font-size:clamp(44px,6.5vw,88px);font-weight:800}
+  .head p{max-width:360px;color:var(--muted);font-size:17px}
+  .label{font-family:"JetBrains Mono";font-size:13px;letter-spacing:.04em;color:var(--orange);margin-bottom:14px;display:block}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
-  .card.feat{grid-column:span 3;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-  .card .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700;margin-bottom:6px}
-  .card h4{font-size:1.12rem;margin-bottom:8px;line-height:1.3}
-  .card.feat h4{font-size:1.4rem}
-  .card p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
-  .card ul{color:var(--muted);font-size:.93rem;margin:0 0 14px 18px}
-  .card ul li{margin-bottom:4px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-  .chip{background:var(--accent-soft);color:var(--accent);font-size:.78rem;padding:3px 9px;border-radius:999px;font-weight:600}
-  .card .more{margin-top:auto;font-weight:600;font-size:.93rem}
-  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
-  .kpi .n{font-size:1.35rem;font-weight:700}
-  .kpi .l{font-size:.82rem;color:var(--muted)}
+  .case{display:grid;grid-template-columns:90px 1fr 340px;gap:36px;padding:44px 0;border-top:2px solid var(--ink)}
+  .case:last-of-type{border-bottom:2px solid var(--ink)}
+  .num{font-family:"Inter Tight";font-weight:800;font-size:56px;color:var(--orange);line-height:1}
+  .case h3{font-family:"Inter Tight";font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-0.03em;line-height:1.02;margin-bottom:18px}
+  .rows{display:grid;gap:12px;margin-bottom:20px}
+  .row{display:grid;grid-template-columns:110px 1fr;gap:14px;font-size:17px}
+  .row b{font-family:"JetBrains Mono";font-weight:500;font-size:13px;color:var(--muted);padding-top:4px;text-transform:uppercase}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tag{border:1.5px solid var(--ink);font-size:13px;font-weight:600;padding:4px 10px}
+  .go{font-weight:600;font-size:16px;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px}
+  .go:hover{color:var(--orange)}
+  .big{background:var(--ink);color:var(--paper);padding:28px;align-self:start}
+  .big .n{font-family:"Inter Tight";font-weight:800;font-size:64px;letter-spacing:-0.04em;line-height:1;color:var(--orange)}
+  .big .l{font-size:15px;margin-top:10px;color:#D6D2C9}
+  .big .bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:22px}
+  .big .bars div{flex:1;background:#3A3A3A;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+  .big .bars div.hot{background:var(--orange)}
+  .big .cap{font-family:"JetBrains Mono";font-size:12px;color:#9C988F;margin-top:10px}
+  .big.alt{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+  .big.alt .l{color:var(--muted)}
 
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .box h4{margin-bottom:12px}
-  .item{margin-bottom:14px}
-  .item b{display:block}
-  .item span{color:var(--muted);font-size:.92rem}
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .skills .box p{color:var(--muted);font-size:.95rem}
+  .list a{display:grid;grid-template-columns:1.1fr 1.6fr 1fr 40px;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--ink);text-decoration:none;transition:padding .2s}
+  .list a:last-child{border-bottom:1px solid var(--ink)}
+  .list a:hover{background:var(--white);padding-left:14px;padding-right:14px}
+  .list a:hover .arrow{color:var(--orange);transform:translateX(4px)}
+  .list .t{font-family:"Inter Tight";font-weight:700;font-size:22px;letter-spacing:-0.02em}
+  .list .d{color:var(--muted);font-size:16px}
+  .list .s{font-family:"JetBrains Mono";font-size:13px}
+  .arrow{font-size:24px;transition:transform .2s}
 
-  footer{margin-top:64px;background:var(--navy);color:#dfe5f1;padding:48px 0}
-  footer h3{color:#fff;font-size:1.5rem;margin-bottom:8px}
-  footer a{color:#7be0b5}
-  footer .small{margin-top:26px;font-size:.82rem;color:#9aa6bd}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+  .step{padding:32px;border-right:2px solid var(--ink);background:var(--white)}
+  .step:last-child{border-right:none;background:var(--orange);color:var(--white)}
+  .step .k{font-family:"Inter Tight";font-weight:800;font-size:32px;letter-spacing:-0.02em;margin-bottom:10px}
+  .step p{font-size:16px}
+  .step:last-child p{color:#FFE9E1}
 
-  @media (max-width:860px){
-    .grid{grid-template-columns:1fr 1fr}
-    .card.feat{grid-column:span 2;grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr 1fr}
-    .two,.skills{grid-template-columns:1fr}
-    nav .links{display:none}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .cols h4{font-family:"JetBrains Mono";font-weight:500;font-size:13px;color:var(--orange);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .entry{padding:20px 0;border-top:1px solid var(--ink)}
+  .entry .r{font-family:"Inter Tight";font-weight:700;font-size:22px;letter-spacing:-0.02em}
+  .entry .w{font-size:15px;color:var(--muted);margin-top:2px}
+  .entry p{font-size:16px;margin-top:8px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .skills span{background:var(--white);border:1.5px solid var(--ink);padding:6px 12px;font-weight:600;font-size:14px}
+
+  footer{background:var(--ink);color:var(--paper);padding:96px 0 40px}
+  footer h2{font-size:clamp(52px,9vw,128px);font-weight:800}
+  footer .mail{display:inline-block;margin-top:36px;font-family:"Inter Tight";font-weight:700;font-size:clamp(26px,3.6vw,44px);letter-spacing:-0.02em;color:var(--paper);text-decoration:none;border-bottom:4px solid var(--orange);padding-bottom:4px}
+  footer .mail:hover{color:var(--orange)}
+  .links{display:flex;gap:28px;margin-top:40px;font-weight:600}
+  .links a{text-decoration:none}
+  .links a:hover{color:var(--orange)}
+  .fine{margin-top:72px;padding-top:20px;border-top:1px solid #333;display:flex;justify-content:space-between;font-size:14px;color:#9C988F}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .case{grid-template-columns:1fr;gap:20px}
+    .list a{grid-template-columns:1fr 40px;gap:6px 16px}
+    .list .d,.list .s{grid-column:1}
+    .list .arrow{grid-row:1;grid-column:2}
+    .steps,.cols{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:2px solid var(--ink)}
+    .step:last-child{border-bottom:none}
+    .head{flex-direction:column;align-items:start}
+    .menu a:not(.hire){display:none}
   }
   @media (max-width:560px){
-    .grid{grid-template-columns:1fr}
-    .card.feat{grid-column:span 1}
-    .hero h1{font-size:2rem}
+    .wrap{padding:0 20px}
+    .stat .n{font-size:34px}
+    .row{grid-template-columns:1fr;gap:2px}
+    .big .n{font-size:52px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .track,.dot{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
@@ -92,217 +151,211 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Wilfried Attessi</a>
-    <div class="links">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+    <a class="logo" href="#top">W<span>.</span>Attessi</a>
+    <div class="menu">
+      <a href="#work">Work</a>
+      <a href="#more">Projects</a>
+      <a href="#about">About</a>
+      <a class="hire" href="mailto:attessiw@gmail.com">Hire me</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag">Available full-time from <b>May 2027</b> · Open to relocation across Canada</span>
-    <h1>Wilfried Attessi</h1>
-    <h2>Data Analyst &amp; Junior Data Engineer</h2>
-    <p>I turn raw, messy data into reliable dashboards and decisions, and build the tested pipelines and databases behind them. Master of Data Analytics (April 2027), engineering background in networks and telecommunications, fully bilingual English / French.</p>
-    <div class="btns">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/wilfried-attessi" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/wilfried-attessi" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="mailto:attessiw@gmail.com">attessiw@gmail.com</a>
+    <div class="badge"><span class="dot"></span>Available full-time from May 2027 · Anywhere in Canada</div>
+    <h1 class="display">Default rates lie.<br><span class="o">Dollars</span> don't.</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="intro">I'm <b>Wilfried Attessi</b>, a Data Analyst and Junior Data Engineer. I look past the averages to find where the money, the risk and the errors really are, and I build the tested pipelines and dashboards that make the answer usable.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#work">See my work</a>
+          <a class="btn line" href="https://www.linkedin.com/in/wilfried-attessi" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn line" href="https://github.com/wilfried-attessi" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat dark"><div class="n" data-count="220" data-pre="+$" data-suf="M">+$220M</div><div class="l">at risk in mid-grade loans, not the riskiest</div></div>
+        <div class="stat"><div class="n" data-count="1.36" data-dec="2" data-suf="M">1.36M</div><div class="l">loans analysed</div></div>
+        <div class="stat"><div class="n" data-count="257">257</div><div class="l">automated tests in one data app</div></div>
+        <div class="stat"><div class="n" data-count="5">5</div><div class="l">country models in one platform</div></div>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><div class="n">1.36M</div><div class="l">loan records analysed</div></div>
-    <div class="stat"><div class="n">257</div><div class="l">automated tests in one data app</div></div>
-    <div class="stat"><div class="n">5</div><div class="l">country models integrated into one platform</div></div>
-    <div class="stat"><div class="n">10</div><div class="l">projects in SQL, Python, R, Power BI, Tableau</div></div>
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>SQL <i>/</i></span><span>Python <i>/</i></span><span>Power BI <i>/</i></span><span>Tableau <i>/</i></span><span>R <i>/</i></span><span>pandas <i>/</i></span><span>scikit-learn <i>/</i></span><span>Streamlit <i>/</i></span><span>DAX <i>/</i></span><span>GitHub Actions <i>/</i></span><span>Google Cloud <i>/</i></span><span>ETL <i>/</i></span>
+    <span>SQL <i>/</i></span><span>Python <i>/</i></span><span>Power BI <i>/</i></span><span>Tableau <i>/</i></span><span>R <i>/</i></span><span>pandas <i>/</i></span><span>scikit-learn <i>/</i></span><span>Streamlit <i>/</i></span><span>DAX <i>/</i></span><span>GitHub Actions <i>/</i></span><span>Google Cloud <i>/</i></span><span>ETL <i>/</i></span>
   </div>
 </div>
 
-<section id="projects">
+<section id="work">
   <div class="wrap">
-    <h3>Projects</h3>
-    <p class="sub">Business question first, then the data work, then a result someone can act on.</p>
+    <div class="head">
+      <h2 class="display">Selected work</h2>
+      <p>Three projects, each told the way a manager reads it: the question, what I did, and what changed.</p>
+    </div>
 
-    <div class="grid">
-
-      <article class="card feat">
-        <div>
-          <div class="kicker">Featured · Risk analytics</div>
-          <h4>Loan Default Risk: where is the money at risk?</h4>
-          <p>Default rates point to small, very risky segments. Dollar exposure tells a different story: the largest above-baseline losses sit in large, mid-grade segments. Team project on 1.36M resolved LendingClub loans.</p>
-          <ul>
-            <li>Cleaned 2.26M raw loans, removed leakage fields, joined FRED macro data</li>
-            <li>Hypothesis tests with effect sizes (Welch t-test, chi-square)</li>
-            <li>Gradient boosting on a chronological split, turned into an expected-profit approval rule</li>
-          </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SciPy</span><span class="chip">Tableau</span></div>
-          <a class="more" href="https://github.com/wilfried-attessi/lendingclub-default-risk" target="_blank" rel="noopener">Read the case study →</a>
+    <article class="case reveal">
+      <div class="num">01</div>
+      <div>
+        <span class="label">Risk analytics · Team of 4</span>
+        <h3>Where is the money at risk in 1.36M loans?</h3>
+        <div class="rows">
+          <div class="row"><b>Question</b><span>Lenders watch default rates, which point to small, very risky segments. Is that where the losses are?</span></div>
+          <div class="row"><b>What I did</b><span>Cleaned 2.26M raw LendingClub loans, removed leakage fields, joined FRED macro data, ran hypothesis tests with effect sizes and built a gradient-boosting model on a chronological split.</span></div>
+          <div class="row"><b>Result</b><span>The biggest above-baseline exposure sits in mid-grade loans, not the riskiest ones. The model (PR-AUC 0.43 vs 0.26) feeds an expected-profit approval rule.</span></div>
         </div>
-        <div class="kpis">
-          <div class="kpi"><div class="n">1.36M</div><div class="l">resolved loans</div></div>
-          <div class="kpi"><div class="n">≈ $2.95B</div><div class="l">LGD-adjusted exposure</div></div>
-          <div class="kpi"><div class="n">+$220M</div><div class="l">above-baseline exposure in Grade D</div></div>
-          <div class="kpi"><div class="n">0.43</div><div class="l">PR-AUC vs 0.26 baseline</div></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SciPy</span><span class="tag">Tableau</span></div>
+        <a class="go" href="https://github.com/wilfried-attessi/lendingclub-default-risk" target="_blank" rel="noopener">Read the case study →</a>
+      </div>
+      <div class="big">
+        <div class="n">+$220M</div>
+        <div class="l">above-baseline exposure in Grade D alone, out of ≈ $2.95B at risk</div>
+        <div class="bars"><div class="hot" data-h="100"></div><div data-h="93"></div></div>
+        <div class="cap">Grade D +$220M · Grade E +$205M</div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="num">02</div>
+      <div>
+        <span class="label">Data engineering · Health Canada · Team of 5</span>
+        <h3>Drug-safety analytics you can trust, line by line</h3>
+        <div class="rows">
+          <div class="row"><b>Question</b><span>One adverse-reaction report can list several drugs and reactions. How do you count without inflating every number?</span></div>
+          <div class="row"><b>What I did</b><span>Cleaned and integrated 151,004 reports, 856,399 drug records and 631,915 reaction records, worked on the pipeline integration and the drug-involvement analysis, in two Agile sprints.</span></div>
+          <div class="row"><b>Result</b><span>A Streamlit dashboard where every figure has a clear denominator, verified by 257 automated tests running in CI.</span></div>
         </div>
-      </article>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Streamlit</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span></div>
+        <a class="go" href="https://github.com/wilfried-attessi/canada-vigilance-analytics" target="_blank" rel="noopener">Read the case study →</a>
+      </div>
+      <div class="big alt">
+        <div class="n">257</div>
+        <div class="l">automated tests, 10 of 10 user stories accepted</div>
+        <div class="bars"><div class="hot" data-h="100"></div><div data-h="74"></div><div data-h="18"></div></div>
+        <div class="cap" style="color:#5C5C5C">856K drug · 632K reaction records · 151K reports</div>
+      </div>
+    </article>
 
-      <article class="card">
-        <div class="kicker">Data engineering · Health</div>
-        <h4>Canada Vigilance Adverse Reaction Analytics</h4>
-        <p>Streamlit dashboard on Health Canada's adverse drug reaction data, built by a 5-person team in two Agile sprints.</p>
-        <ul>
-          <li>151,004 reports, 856,399 drug and 631,915 reaction records</li>
-          <li>No double counting in one-to-many joins</li>
-          <li>257 automated tests in CI</li>
-        </ul>
-        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Streamlit</span><span class="chip">pytest</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/canada-vigilance-analytics" target="_blank" rel="noopener">View project →</a>
-      </article>
+    <article class="case reveal">
+      <div class="num">03</div>
+      <div>
+        <span class="label">Business intelligence</span>
+        <h3>$50M in sales on one page a manager can use</h3>
+        <div class="rows">
+          <div class="row"><b>Question</b><span>Which products, segments and regions actually drive revenue and profit?</span></div>
+          <div class="row"><b>What I did</b><span>Built a star-schema model and DAX measures on ~50,000 orders, with a profit waterfall, margin gauge and drill-downs by year, category, segment and region.</span></div>
+          <div class="row"><b>Result</b><span>A two-page Power BI dashboard for self-service analysis, from total revenue down to a region × category matrix.</span></div>
+        </div>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data modeling</span></div>
+        <a class="go" href="https://github.com/wilfried-attessi/powerbi-sales-dashboard" target="_blank" rel="noopener">See the dashboard →</a>
+      </div>
+      <div class="big">
+        <div class="n">$50M</div>
+        <div class="l">in sales modelled across ~50,000 orders</div>
+      </div>
+    </article>
 
-      <article class="card">
-        <div class="kicker">Business intelligence</div>
-        <h4>Sales Performance Dashboard</h4>
-        <p>Two-page interactive Power BI dashboard on ~50,000 orders and $50M in sales.</p>
-        <ul>
-          <li>Star-schema model and DAX measures</li>
-          <li>Profit waterfall, margin gauge, drill-downs</li>
-          <li>Region × category profitability matrix</li>
-        </ul>
-        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data modeling</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/powerbi-sales-dashboard" target="_blank" rel="noopener">View project →</a>
-      </article>
+  </div>
+</section>
 
-      <article class="card">
-        <div class="kicker">Business analytics</div>
-        <h4>The Hidden Profitability Problem</h4>
-        <p>A healthy 15% margin hid the fact that 1 in 3 transactions lost money.</p>
-        <ul>
-          <li>1,170 transactions prepared in Tableau Prep</li>
-          <li>Found a 100% heavy-loss hotspot</li>
-          <li>Customer clusters and a +$6.3K retention play</li>
-        </ul>
-        <div class="chips"><span class="chip">Tableau Prep</span><span class="chip">Tableau</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/tableau-profitability-analysis" target="_blank" rel="noopener">View project →</a>
-      </article>
-
-      <article class="card">
-        <div class="kicker">Databases</div>
-        <h4>ATO Retail Store SQL Database</h4>
-        <p>Relational database for a retail store, from design to reporting.</p>
-        <ul>
-          <li>13 tables, 4 views, 6 triggers, 14 indexes</li>
-          <li>Analytical SQL for reporting</li>
-          <li>Connected to Python for analysis</li>
-        </ul>
-        <div class="chips"><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Python</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/ato-retail-sql-database" target="_blank" rel="noopener">View project →</a>
-      </article>
-
-      <article class="card">
-        <div class="kicker">Predictive analytics · Transit</div>
-        <h4>TTC Bus Delay Prediction</h4>
-        <p>175K Toronto bus delay incidents joined with weather data.</p>
-        <ul>
-          <li>Daily delay forecast (Ridge regression)</li>
-          <li>Severe-delay risk by route (XGBoost)</li>
-          <li>Recommendations for operations</li>
-        </ul>
-        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/toronto-transit-delay-prediction" target="_blank" rel="noopener">View project →</a>
-      </article>
-
-      <article class="card">
-        <div class="kicker">Segmentation</div>
-        <h4>Credit Card Customer Segmentation</h4>
-        <p>Survey answers turned into behavioural features and customer segments.</p>
-        <ul>
-          <li>k-means with 3 segments</li>
-          <li>Validated with silhouette and ANOVA</li>
-          <li>PCA for visual profiling</li>
-        </ul>
-        <div class="chips"><span class="chip">R</span><span class="chip">k-means</span><span class="chip">PCA</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/customer-segmentation-kmeans" target="_blank" rel="noopener">View project →</a>
-      </article>
-
-      <article class="card">
-        <div class="kicker">Statistics</div>
-        <h4>Customer Purchase Analysis</h4>
-        <p>What drives customer spending? Multiple linear regression on 5,000 customers.</p>
-        <ul>
-          <li>Interaction and log models</li>
-          <li>Diagnostics and multicollinearity checks</li>
-        </ul>
-        <div class="chips"><span class="chip">R</span><span class="chip">Regression</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/r-customer-purchase-analysis" target="_blank" rel="noopener">View project →</a>
-      </article>
-
-      <article class="card">
-        <div class="kicker">Case studies</div>
-        <h4>Analytics Case Studies</h4>
-        <p>Airline delay risk, retail forecasting with what-if analysis, prescriptive models and Toronto building permits (2000–2025).</p>
-        <div class="chips"><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Optimisation</span></div>
-        <a class="more" href="https://github.com/wilfried-attessi/analytics-case-studies" target="_blank" rel="noopener">View case studies →</a>
-      </article>
-
+<section id="more">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">More projects</h2>
+      <p>SQL databases, predictive models, segmentation and BI case studies.</p>
+    </div>
+    <div class="list">
+      <a href="https://github.com/wilfried-attessi/tableau-profitability-analysis" target="_blank" rel="noopener"><span class="t">The Hidden Profitability Problem</span><span class="d">A healthy 15% margin hid that 1 in 3 transactions lost money</span><span class="s">Tableau Prep · Tableau</span><span class="arrow">→</span></a>
+      <a href="https://github.com/wilfried-attessi/ato-retail-sql-database" target="_blank" rel="noopener"><span class="t">Retail SQL Database</span><span class="d">13 tables, 4 views, 6 triggers, 14 indexes, connected to Python</span><span class="s">MySQL · Python</span><span class="arrow">→</span></a>
+      <a href="https://github.com/wilfried-attessi/toronto-transit-delay-prediction" target="_blank" rel="noopener"><span class="t">TTC Bus Delay Prediction</span><span class="d">175K Toronto delays joined with weather: daily forecast and severe-delay risk</span><span class="s">Python · XGBoost</span><span class="arrow">→</span></a>
+      <a href="https://github.com/wilfried-attessi/customer-segmentation-kmeans" target="_blank" rel="noopener"><span class="t">Customer Segmentation</span><span class="d">3 segments validated with silhouette and ANOVA</span><span class="s">R · k-means · PCA</span><span class="arrow">→</span></a>
+      <a href="https://github.com/wilfried-attessi/r-customer-purchase-analysis" target="_blank" rel="noopener"><span class="t">Customer Purchase Analysis</span><span class="d">What drives spending? Regression on 5,000 customers</span><span class="s">R · Regression</span><span class="arrow">→</span></a>
+      <a href="https://github.com/wilfried-attessi/analytics-case-studies" target="_blank" rel="noopener"><span class="t">Analytics Case Studies</span><span class="d">Airline delays, retail what-if, prescriptive models, Toronto permits</span><span class="s">Tableau · Power BI · SQL</span><span class="arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section id="about">
   <div class="wrap">
-    <h3>Experience &amp; education</h3>
-    <p class="sub">From network infrastructure to data.</p>
-    <div class="two">
-      <div class="box">
+    <div class="head">
+      <h2 class="display">How I work</h2>
+      <p>From network engineering in Abidjan to data analytics in Canada.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="k">1. The question</div><p>Start from the decision someone has to make, and the number that would change it.</p></div>
+      <div class="step"><div class="k">2. The data</div><p>Clean, join and test it so every figure is traceable. No silent double counts.</p></div>
+      <div class="step"><div class="k">3. The decision</div><p>Turn the result into a dashboard, a rule or a recommendation people can act on.</p></div>
+    </div>
+
+    <div class="cols" style="margin-top:72px">
+      <div>
         <h4>Experience</h4>
-        <div class="item"><b>Advanced Data Analytics Intern</b><span>Global AI Interface × University of Niagara Falls Canada · Sep 2026 – present</span><br><span>Turned a multi-country macroeconomic Excel model into a web analytics platform: five country models in one Python / Streamlit application, versioned configurations and 39 automated CI checks.</span></div>
-        <div class="item"><b>IT / Network Technician (Co-op)</b><span>Ministère de la Fonction Publique, Abidjan · Oct 2023 – Jun 2024</span></div>
-        <div class="item"><b>Telecom Test Intern (IREG / TADIG)</b><span>Groupement Orange Services, Abidjan · Aug – Oct 2023</span></div>
+        <div class="entry"><div class="r">Advanced Data Analytics Intern</div><div class="w">Global AI Interface × University of Niagara Falls Canada · Sep 2026 – present</div><p>Turning a multi-country macroeconomic Excel model into a web analytics platform: 5 country models in one Python / Streamlit app, versioned configurations and 39 automated CI checks.</p></div>
+        <div class="entry"><div class="r">IT / Network Technician (Co-op)</div><div class="w">Ministère de la Fonction Publique, Abidjan · Oct 2023 – Jun 2024</div></div>
+        <div class="entry"><div class="r">Telecom Test Intern (IREG / TADIG)</div><div class="w">Groupement Orange Services, Abidjan · Aug – Oct 2023</div></div>
       </div>
-      <div class="box">
-        <h4>Education</h4>
-        <div class="item"><b>Master of Data Analytics</b><span>University of Niagara Falls Canada · Sep 2025 – Apr 2027</span></div>
-        <div class="item"><b>Bachelor's, Computer Networks &amp; Telecommunications</b><span>ESATIC, Abidjan · 2020 – 2023</span></div>
-        <h4 style="margin-top:18px">Leadership</h4>
-        <div class="item"><b>Founder &amp; President, French Club</b><span>University of Niagara Falls Canada · ~150 members, Club of the Year 2026</span></div>
+      <div>
+        <h4>Education &amp; leadership</h4>
+        <div class="entry"><div class="r">Master of Data Analytics</div><div class="w">University of Niagara Falls Canada · Sep 2025 – Apr 2027</div></div>
+        <div class="entry"><div class="r">Bachelor's, Networks &amp; Telecommunications</div><div class="w">ESATIC, Abidjan · 2020 – 2023</div></div>
+        <div class="entry"><div class="r">Founder &amp; President, French Club</div><div class="w">University of Niagara Falls Canada · ~150 members · Club of the Year 2026</div></div>
+        <div class="skills"><span>SQL</span><span>Python</span><span>R</span><span>Power BI</span><span>DAX</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>Git</span><span>Google Cloud</span><span>English</span><span>Français</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h3>Skills</h3>
-    <p class="sub">Tools I use in my projects.</p>
-    <div class="skills">
-      <div class="box"><h4>Data &amp; programming</h4><p>SQL, Python (pandas, scikit-learn), R, Excel</p></div>
-      <div class="box"><h4>Analytics &amp; BI</h4><p>Power BI, DAX, Tableau, Streamlit, statistics, machine learning</p></div>
-      <div class="box"><h4>Data engineering</h4><p>Relational design, star schemas, ETL, data quality and validation</p></div>
-      <div class="box"><h4>Engineering practices &amp; cloud</h4><p>Git, GitHub Actions, pytest, Google Cloud (Cloud Run, Vertex AI)</p></div>
     </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
-    <h3>Let's talk</h3>
-    <p>I'm looking for Data Analyst, BI Analyst and Junior Data Engineer roles across Canada, starting May 2027.</p>
-    <p style="margin-top:12px">
-      <a href="mailto:attessiw@gmail.com">attessiw@gmail.com</a> ·
-      <a href="https://www.linkedin.com/in/wilfried-attessi" target="_blank" rel="noopener">LinkedIn</a> ·
-      <a href="https://github.com/wilfried-attessi" target="_blank" rel="noopener">GitHub</a>
-    </p>
-    <p class="small">English · Français · © 2026 Wilfried Attessi</p>
+    <span class="label">Data Analyst · BI Analyst · Junior Data Engineer · May 2027</span>
+    <h2 class="display">Let's talk about<br><span class="o">your data.</span></h2>
+    <a class="mail" href="mailto:attessiw@gmail.com">attessiw@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/wilfried-attessi" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/wilfried-attessi" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="fine"><span>© 2026 Wilfried Attessi</span><span>Ontario, Canada · English / Français</span></div>
   </div>
 </footer>
 
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var pre = el.getAttribute('data-pre') || '';
+    var suf = el.getAttribute('data-suf') || '';
+    if (reduce) return;
+    var start = null, dur = 1400;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + (target * e).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('[data-count]').forEach(countUp);
+  function grow(card){
+    card.querySelectorAll('.bars div').forEach(function(b){ b.style.height = b.getAttribute('data-h') + '%'; });
+  }
+  if (!('IntersectionObserver' in window) || reduce){
+    document.querySelectorAll('.reveal').forEach(function(r){ r.classList.add('in'); grow(r); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); grow(en.target); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.2});
+  document.querySelectorAll('.reveal').forEach(function(r){ io.observe(r); });
+})();
+</script>
 </body>
 </html>
