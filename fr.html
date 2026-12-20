@@ -30,6 +30,9 @@
 <script defer src="retail-data.js"></script>
 <script defer src="retail-metrics.js"></script>
 <script defer src="retail.js"></script>
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab-data.js"></script>
+<script defer src="lab.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -86,7 +89,7 @@
   </div></section>
 
   <section id="work"><div class="wrap">
-    <div class="head"><h2>Projets phares<span>.</span></h2><p>Risque de crédit, ventes, qualité des données et bases de données.</p></div>
+    <div class="head"><h2>Projets phares<span>.</span></h2><p>Risque de crédit, ventes, qualité des données et bases de données.<br><a class="go lab-jump" href="#lab">Essayer les trois projets interactifs ↓</a></p></div>
     <article id="lendingclub" class="case">
       <div>
         <p class="eyebrow"><span>01</span> LendingClub <i>/</i> Équipe de 4</p>
@@ -181,6 +184,74 @@
 <em>ORDER BY</em> units <em>DESC</em>;</code></pre>
         <figcaption>Une commande contient plusieurs lignes. En les regroupant par produit, on obtient les quantités commandées.</figcaption>
       </figure>
+    </article>
+  </div></section>
+
+  <section id="lab" aria-labelledby="lab-title"><div class="wrap">
+    <span class="lab-anchor" id="azure"></span><span class="lab-anchor" id="fraud"></span><span class="lab-anchor" id="business"></span>
+    <div class="head">
+      <h2 id="lab-title">Labo interactif<span>.</span></h2>
+      <p>Trois projets sur données fictives. Modifiez un paramètre pour explorer les résultats.</p>
+    </div>
+    <div class="lab-links" role="group" aria-label="Choisir un projet">
+      <a href="#azure"><span>05</span> Pipeline Azure</a>
+      <a href="#fraud"><span>06</span> Détection de fraude</a>
+      <a href="#business"><span>07</span> Analyse SQL</a>
+    </div>
+    <article class="lab-case" data-project="azure">
+      <div>
+        <p class="eyebrow">Ingénierie des données <i>/</i> Test local du SDK</p>
+        <h3>Et si les mêmes commandes arrivent deux fois ?</h3>
+      </div>
+      <figure class="lab-figure" hidden>
+        <div class="lab-options" role="group" aria-label="Lot de commandes">
+          <button value="regular">Standard</button>
+          <button value="retry">Renvoi</button>
+          <button value="schema">Erreurs de format</button>
+        </div>
+        <div class="lab-output" aria-live="polite" aria-atomic="true"></div>
+      </figure>
+      <div class="lab-copy">
+        <p class="summary">J’ai créé une fonction Azure qui vérifie chaque commande avant le calcul des ventes. Elle garde une seule copie des doublons et écarte toutes les versions d’une commande en cas de conflit.</p>
+        <p class="tools">Azure Functions · Blob Storage · Python</p>
+        <a class="go" href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/azure_pipeline" target="_blank" rel="noopener">Code et tests du pipeline ↗</a>
+      </div>
+    </article>
+    <article class="lab-case" data-project="fraud">
+      <div>
+        <p class="eyebrow">Détection de fraude <i>/</i> Évaluation sur 30 jours</p>
+        <h3>Quels paiements contrôler en priorité ?</h3>
+      </div>
+      <figure class="lab-figure" hidden>
+        <div class="lab-options" role="group" aria-label="Nombre de paiements à contrôler">
+          <span>Contrôles</span>
+          <button value="25">25</button><button value="50">50</button><button value="100">100</button><button value="200">200</button>
+        </div>
+        <div class="lab-output" aria-live="polite" aria-atomic="true"></div>
+      </figure>
+      <div class="lab-copy">
+        <p class="summary">J’ai comparé deux façons de classer les paiements. La première retient les montants les plus élevés. La seconde tient compte des habitudes de dépense, des changements d’appareil et des achats à l’étranger.</p>
+        <p class="tools">Python · Écart absolu médian · Précision et rappel</p>
+        <a class="go" href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/fraud_detection" target="_blank" rel="noopener">Code et tests du modèle ↗</a>
+      </div>
+    </article>
+    <article class="lab-case" data-project="business">
+      <div>
+        <p class="eyebrow">Analyse commerciale <i>/</i> 2025 · CAD</p>
+        <h3>La catégorie qui vend le plus est-elle la plus rentable ?</h3>
+      </div>
+      <figure class="lab-figure" hidden>
+        <div class="lab-options" role="group" aria-label="Trimestre">
+          <span>2025</span>
+          <button value="1">T1</button><button value="2">T2</button><button value="3">T3</button><button value="4">T4</button>
+        </div>
+        <div class="lab-output" aria-live="polite" aria-atomic="true"></div>
+      </figure>
+      <div class="lab-copy">
+        <p class="summary">J’ai utilisé les commandes validées par le pipeline Azure pour classer les catégories selon leur bénéfice brut. Dans la simulation, une remise de 10 % sur les produits technologiques au quatrième trimestre change le classement.</p>
+        <p class="tools">SQLite · CTE · LAG · DENSE_RANK · SUM OVER</p>
+        <a class="go" href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/sql_analytics" target="_blank" rel="noopener">Requêtes SQL et tests ↗</a>
+      </div>
     </article>
   </div></section>
 
