@@ -26,6 +26,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="sales.js"></script>
 <script defer src="site.js"></script>
+<link rel="stylesheet" href="retail.css">
+<script defer src="retail-data.js"></script>
+<script defer src="retail-metrics.js"></script>
+<script defer src="retail.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +37,7 @@
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Wilfried Attessi">W<span>.</span>Attessi</a>
     <div id="navlinks">
-      <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#profitability">Dashboard</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
     <div class="actions">
       <a class="lang" hreflang="fr" lang="fr" href="fr.html" aria-label="Voir en français">FR</a>
@@ -180,6 +184,58 @@
     </article>
   </div></section>
 
+  <section id="profitability"><div class="wrap">
+    <div class="head profit-head"><div>
+      <p class="eyebrow">Tableau <i>/</i> Interactive web edition</p>
+      <h2>Retail profitability<span>.</span></h2>
+    </div><button class="button" id="wide-report">Expand dashboard ⤢</button></div>
+    <div id="regular-view">
+      <div id="retail">
+        <div class="filters">
+          <label>From<select id="start"></select></label>
+          <label>Through<select id="finish"></select></label>
+          <label>Region<select id="area"></select></label>
+          <label>Product group<select id="group"></select></label>
+          <button id="clear">↺ Reset</button>
+        </div>
+        <div id="totals" aria-live="polite">
+          <div>Sales<b>$709,361</b><small>453 orders</small></div>
+          <div>Net profit<b>$109,353</b><small>1,170 sales lines</small></div>
+          <div>Profit margin<b>15.4%</b><small>Profit ÷ sales</small></div>
+          <div>Loss rate<b>34.3%</b><small>401 of 1,170 lines</small></div>
+        </div>
+        <div class="retplots">
+          <div class="timeplot">
+            <div class="plottop"><h3>Monthly trend</h3>
+              <div class="rbuttons"><button data-series="sales" aria-pressed="true">Sales</button><button data-series="profit" aria-pressed="false">Profit</button></div>
+            </div>
+            <div id="point"></div>
+            <div id="spark"></div>
+            <p class="note">Select a month to see exact amounts. The source ends May 15, 2023.</p>
+          </div>
+          <div class="mapplot">
+            <div class="plottop"><h3>Loss rate</h3>
+              <div class="rbuttons"><button data-limit="losses" aria-pressed="true">All losses</button><button data-limit="severe" aria-pressed="false">Over $100</button></div>
+            </div>
+            <p class="hint">All regions and products in the selected period. Select a cell to filter.</p>
+            <div id="heat"></div>
+            <div class="scale"><span>0%</span><i></i><i></i><i></i><i></i><i></i><span>50%+</span><small>losses / lines</small></div>
+          </div>
+        </div>
+        <p id="finding" aria-live="polite">On the full dataset, 27 of 60 phone sales lines in the East lost money.</p>
+        <div class="retfoot"><span>USD · Order lines with recorded profit</span><button id="export">Download CSV ↓</button></div>
+      </div>
+    </div>
+    <div class="method">
+      <details><summary>How are losses counted?</summary>
+        <p>I joined orders and details by order ID. I excluded 46 orders with no lines and 30 lines with no recorded profit. The result covers 1,170 lines from 453 distinct orders. Every product group uses the original subcategory field.</p>
+        <p>A loss means a line has negative profit. The stricter setting counts lines below −$100. Both rates divide by all included lines. Margin divides total profit by total sales. An empty cell means no observations. A 0% cell means there were observations but none met the loss threshold.</p>
+      </details>
+      <a class="go" href="https://github.com/wilfried-attessi/tableau-profitability-analysis" target="_blank" rel="noopener">View analysis on GitHub ↗</a>
+    </div>
+  </div></section>
+
+
   <section id="skills"><div class="wrap">
     <div class="head"><h2>Technical skills<span>.</span></h2></div>
     <div class="steps">
@@ -191,14 +247,8 @@
 
   <section id="more"><div class="wrap">
     <div class="head"><h2>More projects<span>.</span></h2></div>
-    <div class="highlight">
-      <button class="preview" data-open="tableau" aria-label="Enlarge Tableau dashboard"><img loading="lazy" width="1501" height="1107" src="tableau.png" alt="Tableau sales and loss dashboard by region and customer segment"><span>⤢</span></button>
-      <div><p class="eyebrow">Tableau Prep <i>/</i> Tableau</p><h3>One in three transactions lost money.</h3>
-      <p>A 15.4% overall margin hid 401 losses in 1,170 transactions. All 12 chair sales in the North lost over $100 each. I’d start by checking discounts and pricing there.</p>
-      <button class="go" data-open="tableau">View dashboard ⤢</button>
-      <a class="go second" href="https://github.com/wilfried-attessi/tableau-profitability-analysis" target="_blank" rel="noopener">Read analysis ↗</a></div>
-    </div>
     <div class="list">
+      <a href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/nyc-listings" target="_blank" rel="noopener"><b>NYC Airbnb listings</b><span>Comparing prices across boroughs and counting room types after removing 336 duplicate listings.</span><small>Python · Data quality</small><i>↗</i></a>
       <a href="https://github.com/wilfried-attessi/toronto-transit-delay-prediction" target="_blank" rel="noopener"><b>Toronto bus delays</b><span>Forecasting delays with 175,000 TTC records and weather data.</span><small>Python · XGBoost</small><i>↗</i></a>
       <a href="https://github.com/wilfried-attessi/customer-segmentation-kmeans" target="_blank" rel="noopener"><b>Customer segmentation</b><span>Three customer groups validated with silhouette scores and ANOVA.</span><small>R · k-means · PCA</small><i>↗</i></a>
       <a href="https://github.com/wilfried-attessi/r-customer-purchase-analysis" target="_blank" rel="noopener"><b>Customer spending</b><span>What explains differences in spending among 5,000 customers?</span><small>R · Regression</small><i>↗</i></a>
@@ -231,6 +281,6 @@
   <div class="fine"><span>© 2026 Wilfried Attessi</span><a href="#top">Back to top ↑</a></div>
 </div></footer>
 <dialog id="detail" aria-labelledby="detail-title"><div class="dialogtop"><h2 id="detail-title">Power BI · Web preview</h2><button class="close" aria-label="Close" autofocus>×</button></div><div id="expanded"></div></dialog>
-<dialog id="tableau" aria-labelledby="tableau-title"><div class="dialogtop"><h2 id="tableau-title">Tableau · Profitability</h2><button class="close" aria-label="Close" autofocus>×</button></div><a href="tableau.png" target="_blank" rel="noopener"><img loading="lazy" width="1501" height="1107" src="tableau.png" alt="Open the original Tableau dashboard at full resolution"></a></dialog>
+<dialog id="retail-modal" aria-labelledby="retail-title"><div class="dialogtop"><h2 id="retail-title">Retail profitability</h2><button class="close" aria-label="Close" autofocus>×</button></div><div id="wide-container"></div></dialog>
 </body>
 </html>
