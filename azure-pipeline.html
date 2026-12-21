@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure data pipeline | Wilfried Attessi</title>
+<meta name="description" content="Test how a Python pipeline handles duplicate orders, conflicting records and format errors.">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="canonical" href="https://wilfried-attessi.github.io/azure-pipeline.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wilfried-attessi.github.io/azure-pipeline.html">
+<meta property="og:title" content="Azure data pipeline | Wilfried Attessi">
+<meta property="og:description" content="Test how a Python pipeline handles duplicate orders, conflicting records and format errors.">
+<meta property="og:image" content="https://wilfried-attessi.github.io/portfolio-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wilfried-attessi.github.io/portfolio-en.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab-data.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<nav aria-label="Portfolio"><div class="wrap bar">
+  <a class="logo" href="./" aria-label="Wilfried Attessi">W<span>.</span>Attessi</a>
+  <div class="actions">
+    <a class="lang" hreflang="fr" lang="fr" href="fr.html#azure" aria-label="Voir en français">FR</a>
+    <a class="navcv" href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/azure_pipeline">GitHub ↗</a>
+  </div>
+</div></nav>
+<main>
+  <section id="lab" aria-labelledby="lab-title"><div class="wrap">
+    <p class="eyebrow">Wilfried Attessi <i>/</i> Interactive demo <i>/</i> Synthetic data</p>
+    <h1 id="lab-title">Azure data pipeline<em>.</em></h1>
+    <article class="lab-case" data-project="azure">
+      <div>
+        <p class="eyebrow">Data engineering <i>/</i> Local SDK test</p>
+        <h3>What if the same orders arrive twice?</h3>
+      </div>
+      <figure class="lab-figure" hidden>
+        <div class="lab-options" role="group" aria-label="Input batch">
+          <button value="regular">Standard</button>
+          <button value="retry">Retry</button>
+          <button value="schema">Schema errors</button>
+        </div>
+        <div class="lab-output" aria-live="polite" aria-atomic="true"></div>
+      </figure>
+      <div class="lab-copy">
+        <p class="summary">I built an Azure function that checks each order before it reaches the sales report. It keeps one copy of an exact match and sets aside every version of a conflicting order.</p>
+        <p class="tools">Azure Functions · Blob Storage · Python</p>
+        <a class="go" href="https://github.com/wilfried-attessi/analytics-case-studies/tree/main/azure_pipeline" target="_blank" rel="noopener">Pipeline code and tests ↗</a>
+      </div>
+    </article>
+    <p class="summary"><a class="go" href="./#azure">← Explore all three projects</a></p>
+  </div></section>
+</main>
+</body>
+</html>

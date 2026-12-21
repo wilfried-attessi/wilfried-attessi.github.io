@@ -2,6 +2,10 @@
 (() => {
   const lab = document.getElementById('lab');
   if (!lab || typeof labData === 'undefined') return;
+  const isFrench = document.documentElement.lang === 'fr';
+  const t = (english, french) => isFrench ? french : english;
+  const num = (value, digits = 0) => value.toLocaleString(t('en-CA', 'fr-CA'),
+    {minimumFractionDigits:digits, maximumFractionDigits:digits});
   const cases = [...lab.querySelectorAll('[data-project]')];
   const links = [...lab.querySelectorAll('.lab-links a')];
   const percent = n => num(n, 1) + t('%', ' %');
@@ -73,6 +77,7 @@
     article.querySelector('figure').hidden = false;
   }
 
+  if (cases.length === 1) return;
   function selectProject() {
     const hash = location.hash;
     const active = hash === '#lab' ? '#azure' : hash;

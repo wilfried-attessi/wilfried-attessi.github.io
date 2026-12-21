@@ -5,6 +5,25 @@ const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const data = JSON.parse(read('lab-data.js').split('const labData = ')[1].trim().slice(0, -1));
 
+test('standalone project pages preserve destinations without URL fragments', () => {
+  for (const [page, key, folder] of [
+    ['azure-pipeline', 'azure', 'azure_pipeline'],
+    ['fraud-detection', 'fraud', 'fraud_detection'],
+    ['sql-analytics', 'business', 'sql_analytics']
+  ]) {
+    const html = read(page + '.html');
+    const url = 'https://wilfried-attessi.github.io/' + page + '.html';
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'));
+    assert.ok(html.includes('<meta property="og:url" content="' + url + '">'));
+    assert.equal(html.split('data-project=').length, 2);
+    assert.ok(html.includes('data-project="' + key + '"'));
+    assert.ok(html.includes('href="fr.html#' + key + '"'));
+    assert.equal(html.split('github.com/wilfried-attessi/analytics-case-studies/tree/main/' + folder).length, 3);
+    assert.ok(html.includes('src="lab.js"'));
+    assert.doesNotMatch(html, /\[\[|\]\]/);
+  }
+});
+
 test('English and French versions expose all projects, anchors and settings', () => {
   for (const file of ['index.html', 'fr.html']) {
     const html = read(file);
